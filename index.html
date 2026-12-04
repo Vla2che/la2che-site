@@ -223,6 +223,23 @@ a:focus-visible,summary:focus-visible{
 .privacy strong{color:var(--bone);font-weight:600}
 .privacy a{color:var(--bone)}
 
+
+/* ---------- AYMON early-access form ---------- */
+.waitlist{margin:30px 0 8px;padding:22px 22px 18px;border:1px solid var(--rule);border-radius:6px;background:var(--raise);max-width:560px}
+.waitlist h3{font-family:var(--display);font-variation-settings:"wdth" 100,"wght" 700;font-size:1.1rem;margin:0 0 6px;color:var(--hue)}
+.waitlist p{font-size:.95rem;color:var(--dim);margin:0 0 14px}
+.waitlist label{display:block;font-size:.88rem;margin:0 0 5px;color:var(--bone)}
+.waitlist input[type=email],.waitlist textarea{width:100%;font:inherit;font-size:1rem;color:var(--bone);background:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin:0 0 14px}
+.waitlist textarea{min-height:84px;resize:vertical}
+.waitlist input:focus,.waitlist textarea:focus{outline:2px solid var(--hue);outline-offset:1px}
+.waitlist button{font-family:var(--display);font-variation-settings:"wdth" 100,"wght" 700;font-size:1rem;color:var(--ink);background:var(--hue);border:0;border-radius:4px;padding:11px 20px;cursor:pointer}
+.waitlist button:hover{filter:brightness(1.08)}
+.waitlist .fine{font-size:.8rem;margin:12px 0 0}
+.waitlist .hp{position:absolute;left:-9999px}
+.waitlist .thanks{display:none;color:var(--bone);font-size:1rem;margin:0}
+.waitlist.done form{display:none}
+.waitlist.done .thanks{display:block}
+
 /* ---------- footer ---------- */
 footer{padding:30px 0 56px;font-size:.84rem;color:var(--dim);border-top:1px solid var(--rule)}
 footer p{margin:0 0 7px;max-width:76ch}
@@ -330,6 +347,24 @@ footer p{margin:0 0 7px;max-width:76ch}
           <li>A seller authorizes the connection and can withdraw that authorization at any time.</li>
           <li>AYMON proposes a change, the seller confirms it, and only then is it carried out.</li>
         </ul>
+        <div class="waitlist" id="aymon-waitlist">
+          <h3>Get early access</h3>
+          <p>AYMON is being built by an Amazon seller, for Amazon sellers. Join the list to hear when it opens, and tell us what your current tools get wrong.</p>
+          <form action="https://formsubmit.co/support@la2che.com" method="POST">
+            <input type="hidden" name="_subject" value="AYMON early-access sign-up">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://la2che.com/?joined=1#aymon-waitlist">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label for="wl-email">Email</label>
+            <input type="email" id="wl-email" name="email" required placeholder="you@yourstore.com">
+            <label for="wl-note">What is the biggest headache in running your Amazon store? (optional)</label>
+            <textarea id="wl-note" name="headache" maxlength="1000"></textarea>
+            <button type="submit">Join the early-access list</button>
+            <p class="fine">We use your email only to send AYMON updates. Unsubscribe any time by replying "stop". See the privacy policy below.</p>
+          </form>
+          <p class="thanks">You're on the list. Thank you. We'll be in touch when AYMON opens.</p>
+        </div>
         <a class="out" href="mailto:support@la2che.com">Ask about AYMON</a>
       </article>
 
@@ -377,10 +412,11 @@ footer p{margin:0 0 7px;max-width:76ch}
   <section class="privacy" id="privacy">
     <div class="wrap">
       <h2>Privacy policy</h2>
-      <p class="eff">Effective November 9, 2026. This policy covers this website and the AYMON application, both operated by La2che Enterprises LLC.</p>
+      <p class="eff">Effective December 4, 2026. This policy covers this website and the AYMON application, both operated by La2che Enterprises LLC.</p>
 
       <h3>This website</h3>
-      <p>This website has no forms, accounts or advertising trackers. Our hosting provider may record standard technical details of a visit, such as IP address and browser type, to keep the site running and secure. If you email us, we use your address and message only to reply.</p>
+      <p>This website has no accounts or advertising trackers. Our hosting provider may record standard technical details of a visit, such as IP address and browser type, to keep the site running and secure. If you email us, we use your address and message only to reply.</p>
+      <p>The AYMON early-access form asks for your email address and, if you choose, a short note. The form is delivered to us by email through FormSubmit, a form-delivery service. We use what you send only to tell you about AYMON and to improve it. We do not sell it or share it with anyone else. To be removed from the list, email us or reply "stop" to any update.</p>
 
       <h3>What AYMON collects</h3>
       <ul>
@@ -438,5 +474,8 @@ footer p{margin:0 0 7px;max-width:76ch}
   </div>
 </footer>
 
+<script>
+if(new URLSearchParams(location.search).get("joined")){var w=document.getElementById("aymon-waitlist");if(w)w.classList.add("done")}
+</script>
 </body>
 </html>
