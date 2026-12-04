@@ -236,6 +236,9 @@ a:focus-visible,summary:focus-visible{
 .waitlist button:hover{filter:brightness(1.08)}
 .waitlist .fine{font-size:.8rem;margin:12px 0 0}
 .waitlist .hp{position:absolute;left:-9999px}
+.waitlist .tally-box{background:var(--bone);border-radius:6px;padding:14px 16px 4px}
+.waitlist .tally-box iframe{display:block;border:0}
+.waitlist .fine a{color:var(--bone)}
 .waitlist .thanks{display:none;color:var(--bone);font-size:1rem;margin:0}
 .waitlist.done form{display:none}
 .waitlist.done .thanks{display:block}
@@ -350,7 +353,10 @@ footer p{margin:0 0 7px;max-width:76ch}
         <div class="waitlist" id="aymon-waitlist">
           <h3>Get early access</h3>
           <p>AYMON is being built by an Amazon seller, for Amazon sellers. Join the list to hear when it opens, and tell us what your current tools get wrong.</p>
-          <p><a class="out" href="mailto:support@la2che.com?subject=AYMON%20early%20access&amp;body=Please%20add%20me%20to%20the%20AYMON%20early-access%20list.%0A%0AMy%20biggest%20headache%20running%20my%20Amazon%20store%3A%20">Email us to join the early-access list</a></p>
+          <div class="tally-box">
+            <iframe data-tally-src="https://tally.so/embed/o9Mjzb?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="330" frameborder="0" marginheight="0" marginwidth="0" title="AYMON early-access sign-up"></iframe>
+          </div>
+          <p class="fine">Trouble with the form? <a href="https://tally.so/r/o9Mjzb">Open it on its own page</a> or email <a href="mailto:support@la2che.com">support@la2che.com</a>.</p>
           <p class="thanks">You're on the list. Thank you. We'll be in touch when AYMON opens.</p>
         </div>
         <a class="out" href="mailto:support@la2che.com">Ask about AYMON</a>
@@ -404,7 +410,7 @@ footer p{margin:0 0 7px;max-width:76ch}
 
       <h3>This website</h3>
       <p>This website has no accounts or advertising trackers. Our hosting provider may record standard technical details of a visit, such as IP address and browser type, to keep the site running and secure. If you email us, we use your address and message only to reply.</p>
-      <p>The AYMON early-access form asks for your email address and, if you choose, a short note. The form is delivered to us by email through a form-delivery service. We use what you send only to tell you about AYMON and to improve it. We do not sell it or share it with anyone else. To be removed from the list, email us or reply "stop" to any update.</p>
+      <p>The AYMON early-access form asks for your email address and, if you choose, a short note. The form is delivered to us by email through Tally, a form service. We use what you send only to tell you about AYMON and to improve it. We do not sell it or share it with anyone else. To be removed from the list, email us or reply "stop" to any update.</p>
 
       <h3>What AYMON collects</h3>
       <ul>
@@ -462,6 +468,7 @@ footer p{margin:0 0 7px;max-width:76ch}
   </div>
 </footer>
 
+<script src="https://tally.so/widgets/embed.js" async onload="window.Tally&&Tally.loadEmbeds()"></script>
 <script>
 if(new URLSearchParams(location.search).get("joined")){var w=document.getElementById("aymon-waitlist");if(w)w.classList.add("done")}
 </script>
